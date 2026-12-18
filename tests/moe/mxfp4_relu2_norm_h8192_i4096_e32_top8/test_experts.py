@@ -54,6 +54,14 @@ def test_short_sort_dispatch(n, ne, bm, short):
     assert host._use_short_sort(n, ne, bm, torch.device("cuda")) is short
 
 
+def test_short_sort_independent_of_dispatch_tier(monkeypatch):
+    require_gfx950()
+    monkeypatch.setattr(host, "DISPATCH", ((161, host.DISPATCH[0][1]),) + host.DISPATCH[1:])
+    dev = torch.device("cuda")
+    assert not host._use_short_sort(256, host.E, 64, dev)
+    assert host._use_short_sort(257, host.E, 64, dev)
+
+
 @pytest.mark.parametrize("n", [257, 387, 405, 423, 448])
 @torch.inference_mode()
 def test_sorted_decode_matches_slots(experts, n):

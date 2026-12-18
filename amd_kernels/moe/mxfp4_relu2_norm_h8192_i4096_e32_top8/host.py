@@ -51,7 +51,7 @@ def _use_sorted_decode(n, ne, device):
 
 
 def _use_short_sort(n, ne, block_m, device):
-    return ne == E and block_m == 64 and DISPATCH[0][0] < n <= 512 and _is_gfx950(device)
+    return ne == E and block_m == 64 and 256 < n <= 512 and _is_gfx950(device)
 
 
 def _eps_bits(eps: float) -> int:
